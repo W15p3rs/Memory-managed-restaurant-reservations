@@ -5,3 +5,10 @@
 #include <iostream>
 
 using namespace std;
+
+
+int Restaurant::initialTableCount(int tableCount){
+    for(int i = 1; i <= tableCount; i++){
+        
+    }
+}

@@ -28,6 +28,13 @@ bool Restaurant::reserveTable(std::shared_ptr<Customer>& customer){
     return false;
 }
 
+void Restaurant::releaseTable(int TableNumber){
+    
+    for(std::unique_ptr<Table>& table : Tables){
+        
+    }
+}
+
 void Restaurant::printWaitlist(){
     
     cout << "The following people are waiting for a table: " << endl;

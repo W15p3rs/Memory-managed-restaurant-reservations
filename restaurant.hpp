@@ -18,6 +18,8 @@ public:
 
     bool reserveTable(std::shared_ptr<Customer>& customer);
 
+    void releaseTable(int TableNumber);
+
     void printWaitlist();
 
 };

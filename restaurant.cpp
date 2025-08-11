@@ -5,3 +5,35 @@
 #include <iostream>
 
 using namespace std;
+
+
+int Restaurant::initialTableCount(int TableCount){
+    for(int i = 1; i<= TableCount; i++){
+        Tables.push_back(std::make_unique<Table>(i));
+    }
+}
+
+bool Restaurant::reserveTable(std::shared_ptr<Customer>& customer){
+
+    for(std::unique_ptr<Table>& tablePtr : Tables){
+        Table& table = *tablePtr;
+
+        if(table.getIsAvailable()){
+            table.reserve();
+            return true;
+        }
+    }
+
+    waitlist.push_back(customer);
+    return false;
+}
+
+void Restaurant::printWaitlist(){
+    
+    cout << "The following people are waiting for a table: " << endl;
+    for(std::weak_ptr bider : waitlist){
+        std::shared_ptr customerPtr = bider.lock();
+        
+        (*customerPtr).getName();
+    }
+};

@@ -9,13 +9,9 @@
 
 class Restaurant {
 private:
-    std::vector<std::unique_ptr<Table>> Tables;
-    std::vector<std::shared_ptr<Customer>> activeCustomers;
-    std::vector<std::weak_ptr<Customer>> waitlist;
 
 
 public:
-    int initialTableCount(int tableCount);
 
 };
 

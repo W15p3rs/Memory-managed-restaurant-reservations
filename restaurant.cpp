@@ -31,7 +31,10 @@ bool Restaurant::reserveTable(std::shared_ptr<Customer>& customer){
 void Restaurant::releaseTable(int TableNumber){
     
     for(std::unique_ptr<Table>& table : Tables){
-        
+        if((*table).getNumber() && (*table).getIsAvailable()){
+            (*table).release();
+            Restaurant::notifyWaitlist();
+        };
     }
 }
 
@@ -44,3 +47,23 @@ void Restaurant::printWaitlist(){
         (*customerPtr).getName();
     }
 };
+
+
+//update waitlist
+void Restaurant::notifyWaitlist(){
+    if(waitlist.empty()){
+        return;
+    }
+    else{
+        std::shared_ptr<Customer> customer;
+        customer = waitlist.front().lock();
+        if(customer){
+            reserveTable(customer);
+            removeElement(waitlist, customer);
+        }
+        else{
+            cout << "The customer is no longer available." << endl;
+            removeElement(waitlist, customer);
+        }
+    }
+}

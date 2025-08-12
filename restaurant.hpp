@@ -12,6 +12,10 @@ private:
     std::vector <std::unique_ptr<Table>> Tables;
     std::vector <std::shared_ptr<Customer>> activeCustomers;
     std::vector <std::weak_ptr<Customer>> waitlist;
+
+    void notifyWaitlist();
+
+    
 public:
     
     int initialTableCount(int TableCount);
@@ -21,6 +25,8 @@ public:
     void releaseTable(int TableNumber);
 
     void printWaitlist();
+
+    
 
 };
 

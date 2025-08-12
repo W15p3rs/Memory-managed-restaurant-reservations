@@ -15,9 +15,13 @@ private:
 
     void notifyWaitlist();
 
-    
+
 public:
-    
+
+    Restaurant(int TableCount) {
+        initialTableCount(TableCount);
+    }
+
     int initialTableCount(int TableCount);
 
     bool reserveTable(std::shared_ptr<Customer>& customer);

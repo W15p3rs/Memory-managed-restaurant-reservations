@@ -12,6 +12,9 @@ int main() {
   std::shared_ptr<Customer> fourthCustomer = make_shared<Customer>("Bob");
   
   cout << "Reserving table for " << (*someCustomer).getName() << ": " << (myRestaurant.reserveTable(someCustomer) ? "Success" : "Added to waitlist") << endl;
+  cout << "Reserving table for " << (*anotherCustomer).getName() << ": " << (myRestaurant.reserveTable(anotherCustomer) ? "Success" : "Added to waitlist") << endl;
+  cout << "Reserving table for " << (*thirdCustomer).getName() << ": " << (myRestaurant.reserveTable(thirdCustomer) ? "Success" : "Added to waitlist") << endl;
+  cout << "Reserving table for " << (*fourthCustomer).getName() << ": " << (myRestaurant.reserveTable(fourthCustomer) ? "Success" : "Added to waitlist") << endl;
 
   myRestaurant.releaseTable(1);
   myRestaurant.printWaitlist();
